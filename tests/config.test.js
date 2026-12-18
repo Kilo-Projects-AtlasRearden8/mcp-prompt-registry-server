@@ -26,10 +26,10 @@ describe('PromptConfig', () => {
   it('loads and merges an existing config file', async () => {
     const { config, cleanup } = tempConfig();
     try {
-      writeFileSync(config.file, JSON.stringify({ defaultEndpoint: 'custom', endpoints: { custom: { type: 'openai-compatible', baseUrl: 'http://local/v1', model: 'm1', apiKey: 'sk-secret' } } }));
+      writeFileSync(config.file, JSON.stringify({ defaultEndpoint: 'custom', endpoints: { custom: { type: 'openai-compatible', baseUrl: 'http://local/v1', model: 'm1', apiKey: 'test-key-456' } } }));
       const cfg = await config.load();
       assert.strictEqual(cfg.defaultEndpoint, 'custom');
-      assert.strictEqual(cfg.endpoints.custom.apiKey, 'sk-secret');
+      assert.strictEqual(cfg.endpoints.custom.apiKey, 'test-key-456');
       assert.ok(cfg.endpoints.ollama);
     } finally { cleanup(); }
   });

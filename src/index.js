@@ -97,6 +97,21 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       }
     },
     {
+      name: 'import_prompt',
+      description: 'Import a shared prompt JSON into your registry.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          title: { type: 'string', description: 'Prompt title' },
+          content: { type: 'string', description: 'Prompt content' },
+          tags: { type: 'array', items: { type: 'string' }, description: 'Tags for discovery' },
+          endpoint: { type: 'string', description: 'Preferred endpoint name (e.g. ollama, openai-compatible)' },
+          id: { type: 'string', description: 'Optional id from the shared prompt' }
+        },
+        required: ['title', 'content']
+      }
+    },
+    {
       name: 'get_config',
       description: 'Show configured LLM endpoints (keys masked).',
       inputSchema: { type: 'object', properties: {} }
@@ -161,6 +176,10 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
             }, null, 2)
           }]
         };
+      }
+      case 'import_prompt': {
+        const imported = await store.import(args);
+        return { content: [{ type: 'text', text: JSON.stringify(imported, null, 2) }] };
       }
       case 'get_config':
         return { content: [{ type: 'text', text: JSON.stringify(await config.load(), null, 2) }] };

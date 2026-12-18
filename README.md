@@ -1,62 +1,103 @@
 # MCP Prompt Registry Server
 
-An MCP server for discovering and sharing prompts across teams and chats, with a JSON API and configurable OpenAI-compatible / Ollama endpoints. Built and published by **Asdale Dynamics, LLC** — beginner-friendly AI tools for nurses, authors, small-business owners, and anyone learning AI "like a friend would."
+Keep track of the prompts that actually work — and share them across your chats and team.
 
-Never lose a good prompt again: store prompts locally, tag them, search them, update them, and share them as portable JSON snippets across conversations.
+You found a great prompt last week. It explained a health topic in plain English, or wrote a warm book blurb, or helped you build a budget. But now it's buried in a chat thread, a random text file, or a Notion page you can't find. You end up rewriting it from scratch every time.
 
-## Features
+This is a small, local-first tool that fixes that. Store your prompts in one place, tag them, search them, update them, and share them as portable JSON snippets you can drop into any chat. It's built and published by **Asdale Dynamics, LLC** — plain-English, beginner-friendly AI tools for nurses, authors, small-business owners, and anyone learning AI "like a friend would."
 
-- **Prompt registry** — add, list, get, update, delete, and search prompts stored in a local JSON file
-- **MCP server** — stdio transport with `list_prompts`, `get_prompt`, `add_prompt`, `update_prompt`, `delete_prompt`, `search_prompts`, `share_prompt`, `get_config`, and `set_endpoint` tools, plus a `config://endpoints` resource
-- **JSON API** — RESTful HTTP API at `:3333` for scripts, dashboards, and web chats
-- **Configurable LLM endpoints** — Ollama and any OpenAI-compatible endpoint, configurable per prompt or globally
-- **Local-first** — your prompts stay on your machine; no cloud account required
-- **Tested** — 17 automated tests, run offline with `npm test`
-- **MIT licensed** — Copyright (c) 2026 Asdale Dynamics, LLC
+## What it does
 
-## Usage
+- **Store prompts** — give each one a title, content, tags, and a preferred LLM endpoint
+- **Search prompts** — find by title, content, or tags
+- **Update and delete** — keep your prompts current as you learn what works
+- **Share prompts** — export any prompt as a JSON snippet you can paste into another chat or send to a teammate
+- **Import prompts** — bring a shared prompt JSON into your own registry
+- **MCP server** — works with MCP clients (Claude Desktop, Cursor, VS Code) over stdio
+- **JSON API** — a regular HTTP API for scripts, dashboards, or web chats
+- **Configurable LLM endpoints** — Ollama and any OpenAI-compatible endpoint, set per prompt or globally
+- **Local-first** — your prompts live in a JSON file on your machine. No cloud account, no tracking
 
-Install and run the MCP server (stdio transport, for MCP clients such as Claude Desktop, VS Code, or Cursor):
+## Quick start
+
+### 1. Install
 
 ```bash
 npm install
+```
+
+### 2. Run the MCP server (for MCP clients)
+
+```bash
 npm start
 ```
 
-Run the standalone JSON API (useful from web apps, scripts, or chat UIs):
+This starts the server on stdio, ready to connect to an MCP client like Claude Desktop, Cursor, or VS Code.
+
+### 3. Run the JSON API (for scripts and web apps)
 
 ```bash
 npm run api
-# API now listening on http://localhost:3333
 ```
 
-Copy-paste API examples:
+The API listens at `http://localhost:3333`. Try it:
 
 ```bash
-# List all prompts
+# List all your prompts
 curl http://localhost:3333/prompts
 
-# Add a prompt
+# Add a new prompt
 curl -X POST http://localhost:3333/prompts \
   -H 'Content-Type: application/json' \
-  -d '{"title":"Patient education","content":"Explain stroke signs in plain English.","tags":["nursing","healthcare"]}'
+  -d '{"title":"Stroke patient education","content":"Explain stroke warning signs (FAST) in plain English, warm tone, call 911. Education only, not medical advice.","tags":["nursing","healthcare"],"endpoint":"ollama"}'
 
-# Search prompts
+# Search your prompts
 curl "http://localhost:3333/prompts/search?q=stroke"
 
-# Configure an Ollama endpoint
+# Configure your Ollama endpoint
 curl -X POST http://localhost:3333/config/endpoints/ollama \
   -H 'Content-Type: application/json' \
   -d '{"baseUrl":"http://localhost:11434/v1","model":"llama3.2","type":"ollama"}'
+
+# See your configured endpoints (API keys are masked)
+curl http://localhost:3333/config
 ```
 
-Configure endpoints via `config.json` (copy `config.example.json` to `config.json` and edit) or at runtime with the `set_endpoint` MCP tool / API. API keys stored in `config.json` are masked in API responses; never commit real keys.
+### Environment variables
 
-Environment variables:
+| Variable | What it does | Default |
+|----------|--------------|---------|
+| `PROMPT_REGISTRY_DATA_DIR` | Folder for `prompts.json` | `./data` |
+| `PROMPT_REGISTRY_CONFIG` | Path to `config.json` | `./config.json` |
+| `PORT` | JSON API port | `3333` |
 
-- `PROMPT_REGISTRY_DATA_DIR` — directory for `prompts.json` (default: `./data`)
-- `PROMPT_REGISTRY_CONFIG` — path to `config.json` (default: `./config.json`)
-- `PORT` — JSON API port (default: `3333`)
+Copy `config.example.json` to `config.json` and edit it to set your default endpoint and LLM endpoints. Never commit real API keys — they're masked in API responses and `config.json` is gitignored.
+
+## MCP tools
+
+| Tool | What it does |
+|------|--------------|
+| `list_prompts` | List all prompts (id, title, tags, updated at) |
+| `get_prompt` | Get a prompt's full content by id |
+| `add_prompt` | Add a new prompt |
+| `update_prompt` | Update an existing prompt |
+| `delete_prompt` | Delete a prompt by id |
+| `search_prompts` | Search title, content, and tags |
+| `share_prompt` | Export a prompt as shareable JSON |
+| `import_prompt` | Import a shared prompt JSON into your registry |
+| `get_config` | Show configured endpoints (keys masked) |
+| `set_endpoint` | Configure an Ollama or OpenAI-compatible endpoint |
+
+Plus one resource: `config://endpoints` — your configured LLM endpoints as JSON.
+
+## Sample prompts included
+
+The registry starts with four example prompts to show you what's possible:
+
+- **Welcome to the Prompt Registry** — a plain-English style prompt ("explain like a friend would")
+- **Stroke patient education handout** — nursing/healthcare, education only
+- **KDP book blurb for AI beginner manual** — publishing/marketing
+- **Low-energy weekly budget check-in** — ADHD-friendly productivity
 
 ## Tests
 
@@ -64,25 +105,11 @@ Environment variables:
 npm test
 ```
 
-Runs 17 offline tests covering the prompt store, configuration, and JSON API with `node --test`. No network access required.
-
-## MCP tools
-
-| Tool | Purpose |
-|------|---------|
-| `list_prompts` | List all prompts (id, title, tags, updated at) |
-| `get_prompt` | Get a prompt's full content by id |
-| `add_prompt` | Add a new prompt to the registry |
-| `update_prompt` | Update an existing prompt |
-| `delete_prompt` | Delete a prompt by id |
-| `search_prompts` | Search title, content, and tags |
-| `share_prompt` | Export a prompt as a shareable JSON snippet |
-| `get_config` | Show configured endpoints (keys masked) |
-| `set_endpoint` | Configure an Ollama or OpenAI-compatible endpoint |
+Runs 17 offline tests covering the prompt store, configuration, JSON API, and MCP protocol. No network access required.
 
 ## Credits
 
-Built by **Asdale Dynamics, LLC** (Dylan Asdale, Indiana — formed October 2026), publisher of *The Massive AI Manual* and dylanasdale.github.io. Plain-English, beginner-friendly AI education and tools.
+Built by **Asdale Dynamics, LLC** (Dylan Asdale, Indiana — formed October 2026), publisher of *The Massive AI Manual* and dylanasdale.github.io. Plain-English, beginner-friendly AI education and tools you can actually use.
 
 ## License
 

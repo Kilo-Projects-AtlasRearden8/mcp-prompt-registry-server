@@ -71,6 +71,30 @@ export class PromptStore {
     return entry;
   }
 
+  async import(shared) {
+    if (!shared || !shared.title || !shared.content) {
+      throw new Error('Shared prompt must include title and content');
+    }
+    const id = shared.id || crypto.randomUUID();
+    const now = new Date().toISOString();
+    const entry = {
+      id,
+      title: shared.title,
+      content: shared.content,
+      tags: Array.isArray(shared.tags) ? shared.tags : [],
+      endpoint: shared.endpoint || null,
+      createdAt: now,
+      updatedAt: now
+    };
+    const prompts = await this._read();
+    if (prompts.some(p => p.id === id)) {
+      throw new Error(`Prompt ${id} already exists`);
+    }
+    prompts.push(entry);
+    await this._write(prompts);
+    return entry;
+  }
+
   async update(id, changes) {
     const prompts = await this._read();
     const idx = prompts.findIndex(p => p.id === id);

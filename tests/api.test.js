@@ -72,7 +72,7 @@ describe('JSON API', () => {
   it('exposes config with masked keys', async () => {
     const { app, cleanup } = tempApp();
     try {
-      await appConfigSet(app, 'test-ep', { type: 'ollama', baseUrl: 'http://localhost:11434/v1', apiKey: 'secret-key' });
+      await appConfigSet(app, 'test-ep', { type: 'ollama', baseUrl: 'http://localhost:11434/v1', apiKey: 'test-key-123' });
       const res = await supertest(app).get('/config').expect(200);
       assert.strictEqual(res.body.endpoints['test-ep'].apiKey, '***set***');
       assert.strictEqual(res.body.endpoints['test-ep'].baseUrl, 'http://localhost:11434/v1');
