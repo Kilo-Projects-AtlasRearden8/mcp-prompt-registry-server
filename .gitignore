@@ -1,6 +1,11 @@
-node_modules/
-config.json
-.env
 *.log
-npm-debug.log*
+*.pyc
 .DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+config.json
+dist/*.tmp
+node_modules/
+npm-debug.log*
