@@ -1,0 +1,31 @@
+{
+  "name": "@asdale-dynamics/mcp-prompt-registry",
+  "version": "1.0.0",
+  "description": "MCP server for discovering and sharing prompts across teams and chats, with a JSON API and configurable OpenAI-compatible/Ollama endpoints.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "mcp-prompt-registry": "src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "api": "node src/api-cli.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dylanasdale/mcp-prompt-registry-server"
+  },
+  "license": "MIT",
+  "author": "Asdale Dynamics, LLC",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.10.2",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

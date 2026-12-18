@@ -1,0 +1,6 @@
+Problem: AI chat users lose track of good prompts across conversations. A nurse who found a great patient-education prompt last week can't find it today because it lives in a random text file, a Notion page, or her chat history, so she re-writes prompts from scratch each time and never reuses what already works.
+Who: Dylan Asdale's readers and customers—beginner AI users, nurses, authors, and small-business owners who use AI chat daily and need plain-English, local-first tools.
+Today: They stash prompts in scattered text files, Notion docs, and chat history, re-type variations from memory, and have no way to share a prompt across team chats or version what changed between drafts.
+Alternatives: (1) Generic Notion prompt templates—static documents with no live JSON API, no MCP integration, and no configurable LLM endpoint. (2) Enterprise prompt-management SaaS like PromptLayer or LangSmith—paid, cloud-only, not MCP-native, not beginner-friendly, and not local-first.
+Why this wins: A small, MIT-licensed MCP server with a JSON API, configurable OpenAI-compatible endpoints (including Ollama), local-first storage, and beginner-friendly CLI—built and credited to Asdale Dynamics, LLC for non-technical AI learners.
+VERDICT: BUILD

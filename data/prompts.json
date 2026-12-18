@@ -1,0 +1,64 @@
+[
+  {
+    "id": "welcome-note",
+    "title": "Welcome to the Prompt Registry",
+    "content": "You are a helpful assistant. Explain things in plain English, step by step, never condescending, like a friend would.",
+    "tags": [
+      "intro",
+      "style"
+    ],
+    "endpoint": null,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "patient-education-stroke",
+    "title": "Stroke patient education handout",
+    "content": "Write a plain-English patient education handout about stroke warning signs (FAST: Face, Arms, Speech, Time). Use short sentences, a warm tone, and a clear call to action to call 911. Education only, not medical advice.",
+    "tags": [
+      "nursing",
+      "patient-education",
+      "healthcare"
+    ],
+    "endpoint": "ollama",
+    "createdAt": "2026-10-02T00:00:00.000Z",
+    "updatedAt": "2026-10-02T00:00:00.000Z"
+  },
+  {
+    "id": "book-blurb-ai-manual",
+    "title": "KDP book blurb for AI beginner manual",
+    "content": "Write a warm, beginner-friendly Amazon KDP book blurb for a guide that explains AI like a friend would. Include a hook, bullet points of what the reader will learn, and a gentle call to action. No hype, no condescension.",
+    "tags": [
+      "kdp",
+      "publishing",
+      "marketing"
+    ],
+    "endpoint": "openai-compatible",
+    "createdAt": "2026-10-03T00:00:00.000Z",
+    "updatedAt": "2026-10-03T00:00:00.000Z"
+  },
+  {
+    "id": "budget-check-in",
+    "title": "Low-energy weekly budget check-in",
+    "content": "Create a 5-minute weekly budget check-in routine for someone with low energy (ADHD-friendly). Include three simple steps and one encouraging affirmation.",
+    "tags": [
+      "budgeting",
+      "adhd",
+      "productivity"
+    ],
+    "endpoint": null,
+    "createdAt": "2026-10-04T00:00:00.000Z",
+    "updatedAt": "2026-10-04T00:00:00.000Z"
+  },
+  {
+    "id": "f38f871e-4ed7-498a-8e18-e297ade8629b",
+    "title": "Smoke",
+    "content": "Smoke test",
+    "tags": [
+      "smoke"
+    ],
+    "endpoint": null,
+    "createdAt": "2026-12-18T13:57:24.965Z",
+    "updatedAt": "2026-12-18T13:57:24.965Z"
+  }
+]

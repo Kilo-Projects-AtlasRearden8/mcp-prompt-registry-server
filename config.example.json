@@ -1,0 +1,17 @@
+{
+  "defaultEndpoint": "ollama",
+  "endpoints": {
+    "ollama": {
+      "type": "ollama",
+      "baseUrl": "http://localhost:11434/v1",
+      "model": "llama3.2",
+      "apiKey": null
+    },
+    "openai-compatible": {
+      "type": "openai-compatible",
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-4o-mini",
+      "apiKey": null
+    }
+  }
+}
